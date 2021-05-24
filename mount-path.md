@@ -1,4 +1,6 @@
-One or more mount paths can be in one [[virtual host]].
+One or more mount paths can be used in one [[virtual host]].
+Each key that is not used in a vHost config will become a mount path.
+To set a mount path on the server root (`/`) specify it directly with the vHost keys.
 
 A mount holds a specific use case [[static files]], [[FCGI]], a [[websocket]], ...
 on a particular HTTP path on the server.
@@ -16,8 +18,11 @@ The following keys are always available:
 ## Example
 
 ```toml
+[server]
+ip = "127.0.0.1:80"
+dir = "target"  # Use case: static files on /
 [server.mnt]
-dir = "target"  # Use case: static files
+dir = "other_target"  # Use case: static files on /mnt
 # Optional: Set some headers if they were not present before
 header = {Referrer-Policy = "strict-origin-when-cross-origin", Feature-Policy = "microphone 'none'; geolocation 'none'"}
 auth = {type = "Digest", realm = "test", userfile = ".htdigest"}
