@@ -20,12 +20,12 @@ The following keys are always available:
 ```toml
 [server]
 ip = "127.0.0.1:80"
-dir = "target"  # Use case: static files on /
+dir = "target"  # Use case: static files on /*
 [server.mnt]
-dir = "other_target"  # Use case: static files on /mnt
+dir = "other_target"  # Use case: static files on /mnt/*
 # Optional: Set some headers if they were not present before
 header = {Referrer-Policy = "strict-origin-when-cross-origin", Feature-Policy = "microphone 'none'; geolocation 'none'"}
 auth = {type = "Digest", realm = "test", userfile = ".htdigest"}
 [server."deep/nested/path"]
-dir = "something_else"  # Use case: static files on /mnt
+dir = "something_else"  # Use case: static files on /deep/nested/path/*
 ```
