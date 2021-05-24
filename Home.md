@@ -1,5 +1,10 @@
 Welcome to the flash_rust_ws wiki!
-## Example Config
+
+# Configuration File
+
+The FRWS config file is a [TOML](https://toml.io/) file consisting of a [[Server Config]] and a tree of [[virtual hosts|virtual host]] and [[mount paths|mount path]].
+
+# Example Config
 
 This config will
 - bind on `127.0.0.1:443` using [[TLS]]
@@ -10,7 +15,7 @@ This config will
 - under `/py`, forward requests to an [[FCGI]] Application
 - under `/php-fpm`, forward requests to an [[FCGI]] Application
 - under `/ws`, forward [[websocket]] data to an Application binding on `127.0.0.1:1337`
-- everything that does not match will serve files from `/var/www/`
+- everything that does not match will [[serve files|static files]] from `/var/www/`
 
 
 ```toml
