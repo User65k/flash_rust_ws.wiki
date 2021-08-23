@@ -28,4 +28,10 @@ header = {Referrer-Policy = "strict-origin-when-cross-origin", Feature-Policy = 
 auth = {type = "Digest", realm = "test", userfile = ".htdigest"}
 [server."deep/nested/path"]
 dir = "something_else"  # Use case: static files on /deep/nested/path/*
+[server."`ip"]
+#mount on a keyword
+dir = "fun/key"  # Use case: static files on /ip/*
+[server."``fun"]
+#mount on something beginning with grave accent
+dir = "fun/target"  # Use case: static files on /`fun/*
 ```

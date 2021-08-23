@@ -8,7 +8,7 @@ It needs to be placed in one of these places:
 |key||
 |---|---|
 |pidfile|Write PID to this file|
-|user | Optional: Change user after binding|
-|group | Optional: Change group after binding|
+|user | Optional: Change user after binding. Use [[systemd]] instead if possible|
+|group | Optional: Change group after binding. Use [[systemd]] instead if possible|
 |log| [[logging]] |
 |*anything else*|[[virtual host]]|

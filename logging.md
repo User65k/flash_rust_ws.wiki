@@ -1,6 +1,6 @@
-Logging defaults to log on STDERR:
+Logging defaults to log on STDERR (if not started by [[systemd]]):
 
-- `flash_rust_ws::config` Info (Configuration parsing)
+- `flash_rust_ws::config` Warn (Configuration parsing)
 - `flash_rust_ws::dispatch` Warn (Request resolving)
 - `flash_rust_ws` Warn (This server)
 - `hyper` Warn (Low level HTTP server)

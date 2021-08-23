@@ -13,6 +13,12 @@ Every key not taken in the [[Server Config]] will be a vHost (if it has at least
 |---|---|
 |ip|Socket to bind on, e.g. `127.0.0.1:8080`|
 |validate_server_name|*Optional* Make sure the `Host`-Header matches the name of this Host|
+|tls|*Optional* Use [[TLS]]|
+|*anything else*|[[mount path]]|
+
+Note that a mount on `/` can be specified by directly using the keys of a [[mount path]].
+If you want to mount on a keyword (like `/ip`) prefix it with grave accent "`".
+If you wnat to mount on something beginning with grave accent use two.
 
 ## Example
 
