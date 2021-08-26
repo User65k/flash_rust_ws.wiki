@@ -8,7 +8,9 @@ Specify the key `fcgi` in a [[mount path]]. You can also add the entries to serv
 |---|---|
 |sock|Socket to connect to, e.g. `127.0.0.1:9000` or `/var/run/php/php7.4-fpm.sock`|
 |exec|*Optional* Array of file types to send to the FCGI App, e.g. `["php"]`. This also **enables checking if the file does even exist**.|
-|script_filename|*Optional* if `true` sets `SCRIPT_FILENAME` that is needed by PHP, but not part of the FCGI Spec|
+|set_script_filename|*Optional* if `true` sets `SCRIPT_FILENAME` that is needed by PHP, but not part of the FCGI Spec|
+|set_request_uri|*Optional* if `true` sets `REQUEST_URI` to the path of the clients request (not part of the FCGI Spec)|
+|timeout|*Optional* max. seconds to wait for an answer. Defaults to 20. 0 means no timeout|
 |bin|*Optional* Start the FCGI Application, see below|
 
 |`fcgi.bin` subkey|meaning|
