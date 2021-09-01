@@ -38,7 +38,7 @@ fcgi.exec = ["php"] # check that the file exists and ends in .php
 serve = ["css", "js", "png", "jpeg", "jpg"]
 # PHP does not follow the CGI/1.1 spec, it needs SCRIPT_FILENAME set
 # to do so:
-fcgi.script_filename = true
+fcgi.set_script_filename = true
 # Optional: Start the FCGI App from here
 fcgi.bin.path = "/usr/bin/php-cgi7.4"
 fcgi.bin.environment = {PHP_FCGI_CHILDREN = "4", PHP_FCGI_MAX_REQUESTS = "10000"}
@@ -73,9 +73,9 @@ SERVER: Array
     [PATH] => /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
     [PHP_FCGI_CHILDREN] => 4
     [PHP_FCGI_MAX_REQUESTS] => 10000
-    [HTTP_accept] => */*
-    [HTTP_user-agent] => curl/7.76.1
-    [HTTP_host] => example.com
+    [HTTP_ACCEPT] => */*
+    [HTTP_USER_AGENT] => curl/7.76.1
+    [HTTP_HOST] => example.com
     [REQUEST_METHOD] => POST
     [QUERY_STRING] => oh=realy
     [SERVER_PORT] => 80
@@ -157,9 +157,9 @@ $ curl -d test=123 http://example.com/flup/status?oh=realy
         "REQUEST_METHOD": "POST",
         "CONTENT_TYPE": "application/x-www-form-urlencoded",
         "CONTENT_LENGTH": "8",
-        "HTTP_host": "example.com",
-        "HTTP_user-agent": "curl/7.76.1",
-        "HTTP_accept": "*/*"
+        "HTTP_HOST": "example.com",
+        "HTTP_USER_AGENT": "curl/7.76.1",
+        "HTTP_ACCEPT": "*/*"
     }
 }
 ```

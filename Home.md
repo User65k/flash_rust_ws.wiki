@@ -53,7 +53,7 @@ fcgi.exec = ["php"] # check that the file exists and ends in .php
 serve = ["css", "js", "png", "jpeg", "jpg"]
 # PHP does not follow the CGI/1.1 spec, it needs SCRIPT_FILENAME set
 # to do so:
-fcgi.script_filename = true
+fcgi.set_script_filename = true
 # Optional: Start the FCGI App from here
 fcgi.bin.path = "/usr/bin/php-cgi7.4"
 fcgi.bin.environment = {PHP_FCGI_CHILDREN = "16", PHP_FCGI_MAX_REQUESTS = "10000"}
@@ -67,7 +67,7 @@ fcgi.sock = "/tmp/py.sock" # Unix Socket
 
 ["example.com".php-fpm] # /php-fpm/* will go to php-cgi via FastCGI
 fcgi.sock = "/var/run/php/php7.4-fpm.sock"
-fcgi.script_filename = true
+fcgi.set_script_filename = true
 
 ["example.com".ws] # /ws is a websocket...
 assock = "127.0.0.1:1337" # that connects to a TCP socket
