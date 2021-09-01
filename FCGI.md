@@ -82,14 +82,14 @@ SERVER: Array
     [SCRIPT_FILENAME] => /opt/php/index.php
     [GATEWAY_INTERFACE] => CGI/1.1
     [CONTENT_LENGTH] => 8
-    [SCRIPT_NAME] => index.php
+    [SCRIPT_NAME] => /php/index.php
     [REMOTE_ADDR] => ::ffff:10.168.255.201
     [SERVER_PROTOCOL] => HTTP/1.1
     [CONTENT_TYPE] => application/x-www-form-urlencoded
     [SERVER_SOFTWARE] => frws
     [SERVER_NAME] => example.com
     [FCGI_ROLE] => RESPONDER
-    [PHP_SELF] => index.php
+    [PHP_SELF] => /php/index.php
     [REQUEST_TIME_FLOAT] => 1630415187.9611
     [REQUEST_TIME] => 1630415187
 )
