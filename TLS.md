@@ -10,7 +10,7 @@ default
 Features:
 - [x] Cert per vHost / SNI
 - [x] Cert per Keytype (EC, ED, RSA)
-- [ ] ACME-TLS
+- [x] ACME-TLS
 - Supported versions `1.2`, `1.3`
 - [rustls features](https://github.com/ctz/rustls#current-features)
 
@@ -20,15 +20,31 @@ Specify the key `tls` in a [[virtual host]].
 
 |`tls` subkey|meaning|
 |---|---|
-|host|List of tables, containing `key_file` and `cert_file` of a single Key/Certificate|
-|ciphersuites|*Optional* List of ciphers to offer.|
-|versions|*Optional* List of versions to offer|
+|host.Files     | List of tables, containing `key_file` and `cert_file` of a single Key/Certificate|
+|ciphersuites   | *Optional* List of ciphers to offer.|
+|versions       | *Optional* List of versions to offer|
+|host.ACME      | ACME config. See below|
+
+**Note**: Only host.Files OR host.ACME can be used!
+
+|`ACME` subkey|meaning|
+|---|---|
+|uri        | URI of ACME Provider
+|cache_dir  | Directory to store credentials in
+|contact    | List of contact information to send to the ACME provider
+|dns_names  | *Optional* List of DNS names to request. If ommited the vHost name is used|
+
 
 ### Example
 ```toml
+[internal_server]
+ip = "0.0.0.0:8443"
+tls.host.Files = [{key = "./4kRsa.pem", cert = "./localhost.crt"}]
+
 ["example.com"]
-ip = "127.0.0.1:443"
-tls.host = [{key_file = "./4kRsa.pem", cert_file = "./localhost.crt"}]
+ip = "0.0.0.0:443"
+validate_server_name = true
+tls.host.ACME = {uri="https://acme-staging-v02.api.letsencrypt.org/directory",cache_dir="/tmp",contact=["mailto:admin@example.com"]}
 ```
 
 # native-tls
