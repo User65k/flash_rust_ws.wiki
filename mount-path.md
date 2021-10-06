@@ -2,7 +2,7 @@ One or more mount paths can be used in one [[virtual host]].
 Each key that is not used in a vHost config will become a mount path.
 To set a mount path on the server root (`/`) specify it directly with the vHost keys.
 
-A mount holds a specific use case [[static files]], [[FCGI]], a [[websocket]], ...
+A mount holds a specific use case [[static files]], [[FCGI]], [[webdav]], a [[websocket]], ...
 on a particular HTTP path on the server.
 
 # Config

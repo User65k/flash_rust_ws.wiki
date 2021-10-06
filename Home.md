@@ -12,9 +12,10 @@ This config will
 - adjust [[logging]]
 - under `/doc`, serves [[authenticated|authentication]] users files from `./target/doc/`
 - under `/php`, forward requests to `*.php` files to an [[FCGI]] Application while static files are served directly
-- under `/py`, forward requests to an [[FCGI]] Application
-- under `/php-fpm`, forward requests to an [[FCGI]] Application
+- under `/py`, forward requests to a Flup application via [[FCGI]]
+- under `/php-fpm`, forward requests to a PHP-FPM application via [[FCGI]]
 - under `/ws`, forward [[websocket]] data to an Application binding on `127.0.0.1:1337`
+- under `/dav`, allow RW file access to `/var/www/shared/` via [[webdav]]
 - everything that does not match will [[serve files|static files]] from `/var/www/`
 
 
@@ -72,6 +73,9 @@ fcgi.set_script_filename = true
 ["example.com".ws] # /ws is a websocket...
 assock = "127.0.0.1:1337" # that connects to a TCP socket
 forward_header = true # and forwards the HTTP header from the request
+
+["example.com".dav] # /dav is a WebDAV share and can be mounted as a Filesystem
+root = "/var/www/shared/"
 ```
 Place the config file in one of these places:
 
