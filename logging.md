@@ -7,6 +7,7 @@ Logging defaults to log on STDERR (if not started by [[systemd]]):
 - `async_fcgi` Warn (FastCGI)
 - `flash_rust_ws::transport::tls` Warn (TLS)
 - `rustls` Warn (Low level TLS)
+- `async_acme` Warn (ACME)
 
 # Settings via Enviroment Variable
 
@@ -20,6 +21,11 @@ These settings will be overridden by settings present in the config file (once t
 # Settings via Config File
 See [log4rs](https://docs.rs/log4rs/0.12.0/log4rs/) and its [patterns](https://docs.rs/log4rs/0.12.0/log4rs/encode/pattern/index.html).
 
+There are preconfigured appenders that can be used without defining them:
+- `stderr` logs to STDERR with pattern `{d(%Y-%m-%d %H:%M:%S %Z)(utc)} {h({l})} {t} - {m}{n}`
+- `stdout` logs to STDOUT with pattern `{d(%Y-%m-%d %H:%M:%S %Z)(utc)} {h({l})} {t} - {m}{n}`
+- `journal` (only UNIX) log to [journald](./systemd#journal)
+
 ## Logging Example
 
 - Log all requests to `./requests.log` (Level info for `flash_rust_ws::dispatch`)
@@ -27,7 +33,7 @@ See [log4rs](https://docs.rs/log4rs/0.12.0/log4rs/) and its [patterns](https://d
 
 ```toml
 # Log warnings+ to STDERR (default)
-log.appenders.stderr = {kind = "console", target="stderr", encoder={pattern = "{d(%Y-%m-%d %H:%M:%S %Z)(utc)} {h({l})} {t} - {m}{n}"}}
+log.appenders.stderr = {kind = "console", target="stderr", encoder={pattern = "{d} {l} {t} - {m}{n}"}}
 log.root = {level = "warn", appenders = ["stderr"]}
 # Log info+ of class "flash_rust_ws::dispatch" to "./requests.log"
 log.appenders.requests = {kind = "file", path = "./requests.log", append=true, encoder={pattern = "{d} {m}{n}"}}
@@ -39,7 +45,7 @@ or
 [log.appenders.stderr]  # create an appender named "stderr"
 kind = "console"  # ... that logs to the console
 target = "stderr"  # ... on stderr (not out)
-encoder = {pattern = "{d(%Y-%m-%d %H:%M:%S %Z)(utc)} {h({l})} {t} - {m}{n}"}
+encoder = {pattern = "{d} {l} {t} - {m}{n}"}
 
 [log.root]
 level = "warn"
