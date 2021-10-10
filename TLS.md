@@ -5,7 +5,7 @@ SChannel, OpenSSL and Secure Transport via [native-tls](https://github.com/sfack
 For now, its just rustls.
 
 # rustls
-default
+the default.
 
 Features:
 - [x] Cert per vHost / SNI
@@ -20,17 +20,17 @@ Specify the key `tls` in a [[virtual host]].
 
 |`tls` subkey|meaning|
 |---|---|
-|host.Files     | List of tables, containing `key_file` and `cert_file` of a single Key/Certificate|
+|host.Files     | List of tables, containing `key` and `cert` of a single Key/Certificate|
 |ciphersuites   | *Optional* List of ciphers to offer.|
 |versions       | *Optional* List of versions to offer|
 |host.ACME      | ACME config. See below|
 
-**Note**: Only host.Files OR host.ACME can be used!
+**Note**: Only `host.Files` OR `host.ACME` can be used!
 
 |`ACME` subkey|meaning|
 |---|---|
 |uri        | URI of ACME Provider
-|cache_dir  | Directory to store credentials in
+|cache_dir  | Directory to store credentials in. The obtained Certificate and its key is stored in it.
 |contact    | List of contact information to send to the ACME provider
 |dns_names  | *Optional* List of DNS names to request. If ommited the vHost name is used|
 
