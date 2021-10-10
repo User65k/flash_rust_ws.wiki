@@ -7,17 +7,20 @@ The FRWS config file is a [TOML](https://toml.io/) file consisting of a [[Server
 # Example Config
 
 This config will
-- bind on `127.0.0.1:443` using [[TLS]]
+- bind on `127.0.0.1:443` using [[TLS]] and Let's Encrypt Certificates for `example.com`
 - change user and group to `www-data`
 - adjust [[logging]]
 - under `/doc`, serves [[authenticated|authentication]] users files from `./target/doc/`
 - under `/php`, forward requests to `*.php` files to an [[FCGI]] Application while static files are served directly
 - under `/py`, forward requests to a Flup application via [[FCGI]]
-- under `/php-fpm`, forward requests to a PHP-FPM application via [[FCGI]]
-- under `/ws`, forward [[websocket]] data to an Application binding on `127.0.0.1:1337`
+- but serves `/py/static` with JS and CSS files
 - under `/dav`, allow RW file access to `/var/www/shared/` via [[webdav]]
 - everything that does not match will [[serve files|static files]] from `/var/www/`
-
+- If the [[requested Host|virtual host]] is `api.example.com`:
+   - use [[TLS]] but a different Certificate
+   - under `/php-fpm`, forward requests to a PHP-FPM application via [[FCGI]]
+   - under `/ws`, forward [[websocket]] data to an Application binding on `127.0.0.1:1337`
+   - everything else - inluding the webroot (`/`) will get `403 Permission Denied`
 
 ```toml
 pidfile  = "/var/run/frws.pid" # Optional: Write PID to this file
@@ -34,7 +37,7 @@ root = {level = "info", appenders = ["stdout"]}
 ip = "127.0.0.1:443"
 #validate_server_name = true # Optional: Match Host header against this vHost
 dir = "/var/www/" # Optional: A mount point must match if omitted
-tls.host = [{key_file = "./4kRsa.pem", cert_file = "./localhost.crt"}] # Optional: use HTTPS
+tls.host.ACME = {uri="https://acme-staging-v02.api.letsencrypt.org/directory",cache_dir=".",contact=["mailto:admin@example.com"]} # Optional: TLS via Let's Encrypt
 
 ["example.com".docs] # /docs/* will not go to /var/www/ but to ./target/doc/
 dir = "target/doc/"
@@ -65,17 +68,25 @@ dir = "/opt/py/"
 fcgi.sock = "/tmp/py.sock" # Unix Socket
 # we don't check if the file actually exists. This is up to Python
 
-
-["example.com".php-fpm] # /php-fpm/* will go to php-cgi via FastCGI
-fcgi.sock = "/var/run/php/php7.4-fpm.sock"
-fcgi.set_script_filename = true
-
-["example.com".ws] # /ws is a websocket...
-assock = "127.0.0.1:1337" # that connects to a TCP socket
-forward_header = true # and forwards the HTTP header from the request
+["example.com"."py/static"] # /py/static/* will serve .js and .css files
+dir = "/opt/py/static/"
+serve = ["js", "css"]
 
 ["example.com".dav] # /dav is a WebDAV share and can be mounted as a Filesystem
 root = "/var/www/shared/"
+
+["api.example.com"]
+ip = "127.0.0.1:443"
+validate_server_name = true # Optional: Match Host header against this vHost
+tls.host.Files = [{key = "./4kRsa.pem", cert = "./localhost.crt"}] # Optional: TLS with own Keymaterial
+
+["api.example.com".php-fpm] # /php-fpm/* will go to php-cgi via FastCGI
+fcgi.sock = "/var/run/php/php7.4-fpm.sock"
+fcgi.set_script_filename = true
+
+["api.example.com".ws] # /ws is a websocket...
+assock = "127.0.0.1:1337" # that connects to a TCP socket
+forward_header = true # and forwards the HTTP header from the request
 ```
 Place the config file in one of these places:
 
