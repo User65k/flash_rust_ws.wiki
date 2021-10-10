@@ -5,6 +5,9 @@ To set a mount path on the server root (`/`) specify it directly with the vHost 
 A mount holds a specific use case [[static files]], [[FCGI]], [[webdav]], a [[websocket]], ...
 on a particular HTTP path on the server.
 
+If you want to mount on a keyword (like `/ip`) prefix it with grave accent "`".
+If you want to mount on something beginning with grave accent use two.
+
 # Config
 
 Depends on the specific use case.
