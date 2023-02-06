@@ -14,6 +14,6 @@ Specify these keys in a [[mount path]].
 
 ```toml
 ["example.com".dav] # /dav is a WebDAV share and can be mounted as a Filesystem
-root = "."
+dav = "."
 read_only = true
 ```
