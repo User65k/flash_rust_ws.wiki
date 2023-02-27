@@ -8,7 +8,8 @@ Specify these keys in a [[mount path]].
 |---|---|
 |dav|Directory that is exposed|
 |read_only|true or false. If true only reading files and listing folders is possible|
-|dont_overwrite|true or false. If true prohibits use of copy, move and delete. Should also restrict put [#16](https://github.com/User65k/flash_rust_ws/issues/16)|
+|dont_overwrite|true or false. If true prohibits the use of delete and copy, move and put can only target new files|
+|follow_symlinks|true or false. If true allows symlinks in the request path. If false (default) all resolved files are [canonicalized](https://doc.rust-lang.org/nightly/std/fs/fn.canonicalize.html) and compared against the canonicalized form of "dav" |
 
 ## Example
 
