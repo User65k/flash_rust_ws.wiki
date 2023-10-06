@@ -12,6 +12,9 @@ Specify the key `fcgi` in a [[mount path]]. You can also add the entries to serv
 |set_request_uri|*Optional* if `true` sets `REQUEST_URI` to the path of the clients request (not part of the FCGI Spec)|
 |timeout|*Optional* max. seconds to wait for an answer. Defaults to 20. 0 means no timeout|
 |params|*Optional* Table of additional (F)CGI Params to set|
+|allow_multiline_header|*Optional* if `true` forwards requests with line breaks in a header|
+|multiple_header|*Optional* Change which HTTP headers are forwarded to the Application. If not set only the First occurrence is. Can be one of `Last` or `Combine`|
+|buffer_request|*Optional* Size in Bytes used to buffer chunked requests. If not set LENGTH REQUIRED is returned to the client upon receiving a chunked request|
 |bin|*Optional* Start the FCGI Application, see below|
 
 |`fcgi.bin` subkey|meaning|
