@@ -3,7 +3,7 @@
 There are different modes to utilize websockets with FRWS.
 
 1. Turn a websocket into a normal (TCP or Unix) socket. Somewhat like [websockify](https://github.com/novnc/websockify)
-
+2. Forward a websocket to another server as a [[Reverse Proxy]]
 
 # Config
 
